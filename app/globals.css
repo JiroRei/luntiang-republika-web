@@ -1,13 +1,24 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-hanken);
+  --font-serif: var(--font-newsreader);
 }
 
-/* Design tokens — edit these per project */
+/* Palette taken from the Luntiang Republika seal */
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #0a0a0a;
+  --color-leaf: #1c5a2e; /* deep leaf green: headings, primary surfaces */
+  --color-leaf-deep: #123d1f; /* darker leaf for hover and deep bands */
+  --color-field: #7aae3a; /* field green: accents, placeholder rows */
+  --color-sun: #f3c11b; /* sun yellow: primary buttons */
+  --color-sun-soft: #fbe7a1;
+  --color-river: #1e7c88; /* river teal: links, secondary accents */
+  --color-paper: #faf8f2; /* warm white page background */
+  --color-sprout: #eef3e4; /* pale field tint for alternating sections */
+  --color-ink: #1b2a1f; /* body text, a green-leaning near-black */
+
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
 }
 
 /* Lenis recommended styles — https://lenis.darkroom.engineering */
@@ -41,4 +52,37 @@ html.lenis body {
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-river);
+  outline-offset: 3px;
+}
+
+/* Section anchors clear the sticky navbar when Lenis is off (reduced motion, no JS). */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+@layer components {
+  /* Editorial display heading: optical-size serif, tight but not cramped. */
+  .display {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    text-wrap: balance;
+    color: var(--color-leaf);
+  }
+
+  /* Crop-row texture for empty photo slots. */
+  .crop-rows {
+    background-color: var(--color-sprout);
+    background-image: repeating-linear-gradient(
+      -24deg,
+      transparent 0 22px,
+      color-mix(in oklab, var(--color-field) 22%, transparent) 22px 24px
+    );
+  }
 }
